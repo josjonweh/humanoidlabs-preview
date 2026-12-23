@@ -73,6 +73,26 @@
     });
   }
 
+  // Model and photo slider: follows drag and arrow keys, sweeps once when it first comes into view.
+  document.querySelectorAll('.twin').forEach(el => {
+    const input = el.querySelector('input'), set = v => { el.style.setProperty('--x', v + '%'); }; let touched = false;
+    const put = v => { touched = true; input.value = Math.min(100, Math.max(0, v)); set(input.value); };
+    const at = e => { const r = el.getBoundingClientRect(); put((e.clientX - r.left) / r.width * 100); };
+    let held = false;
+    el.addEventListener('pointerdown', e => { held = true; try { el.setPointerCapture(e.pointerId); } catch (x) {} at(e); });
+    el.addEventListener('pointermove', e => { if (held) at(e); });
+    ['pointerup', 'pointercancel'].forEach(n => el.addEventListener(n, () => { held = false; }));
+    input.addEventListener('input', () => put(+input.value));
+    input.addEventListener('keydown', e => { const d = { ArrowLeft: -4, ArrowDown: -4, ArrowRight: 4, ArrowUp: 4 }[e.key]; if (d) { e.preventDefault(); put(+input.value + d); } });
+    if (calm || !('IntersectionObserver' in window)) return;
+    const seen = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return; seen.disconnect(); let t0 = 0;
+      const step = t => { if (touched) return; t0 = t0 || t; const k = Math.min(1, (t - t0) / 2600), v = 50 + 44 * Math.cos(k * Math.PI * 1.5) * (1 - k); input.value = v; set(v); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }, { threshold: .45 });
+    seen.observe(el);
+  });
+
   // Turntable: a 9 x 4 sheet with 36 views. Drag, swipe or use the arrow keys.
   document.querySelectorAll('.turn').forEach(el => {
     const img = el.querySelector('img'); let f = 0, drag = null, auto = 0;
