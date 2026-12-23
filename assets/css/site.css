@@ -316,3 +316,16 @@ nav ul a{white-space:nowrap}
 .teleop{height:560px}
 }
 @media print{.gl .story{display:none}.gl .nogl{display:block}.rise{opacity:1;transform:none}}
+
+/* real photo */
+.real{overflow:hidden}
+.realgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.realgrid .note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.g1photo{position:relative;display:flex;justify-content:center;margin-bottom:-90px}
+.g1photo::before{content:"";position:absolute;left:50%;top:-6%;width:120%;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(30,140,255,.2),rgba(30,140,255,.06) 45%,transparent 72%);animation:visor 4.5s ease-in-out infinite}
+.g1photo img{position:relative;width:auto;height:min(820px,78vw);-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}
+@keyframes visor{50%{opacity:.5}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.g1photo img{animation:walkin linear both;animation-timeline:view();animation-range:entry 0% cover 55%}}}
+@keyframes walkin{from{transform:translateY(60px) scale(.86);filter:brightness(.35)}to{transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.g1photo::before{animation:none}}
+@media(max-width:860px){.realgrid{grid-template-columns:minmax(0,1fr);gap:20px}.g1photo{order:-1;margin:0}.g1photo img{height:520px}}
