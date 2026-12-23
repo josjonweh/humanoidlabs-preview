@@ -268,6 +268,16 @@ nav ul.n1 .ind{display:none}
 .mapband .mark{text-shadow:0 1px 10px rgba(0,0,0,.9)}
 .fx small{display:flex;justify-content:space-between;gap:16px;color:var(--dim);font-size:13px}
 .previewbar{padding:8px 16px;text-align:center;font-size:13px;color:#cfe3bf;background:#1d2618;border-bottom:1px solid #35452a}
+/* 3D scenes: keep the robot in view */
+.tile img{object-position:var(--tp,center)}
+@media(max-width:860px){
+.hero.scene{padding-top:400px;min-height:0}
+.hero.scene>img{height:470px;bottom:auto}
+.hero.scene::before{background:linear-gradient(180deg,rgba(18,18,18,.15) 0,rgba(18,18,18,0) 180px,#121212 465px)}
+.tiles .tile{min-height:640px}.tiles .tile img{height:470px}
+.tile>img{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.grid3 .tile{aspect-ratio:auto;min-height:600px}.grid3 .tile img{height:auto;aspect-ratio:4/5}
+}
 </style>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxMjEyMTIiLz48cGF0aCBkPSJNMjEgMTNoMjJsMTEgMTktMTEgMTlIMjFMMTAgMzJaIiBmaWxsPSJub25lIiBzdHJva2U9IiNhYWE3YTYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yOCAyNWg4bDQgNy00IDdoLThsLTQtN1oiIGZpbGw9IiM2ZmEwNGEiLz48L3N2Zz4K">
 <meta name="theme-color" content="#121212">
